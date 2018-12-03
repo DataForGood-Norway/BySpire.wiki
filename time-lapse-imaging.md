@@ -74,24 +74,6 @@ if pgrep -x "gdrive" >/dev/null; then
   exit 1
 fi
   
-# Check if we have the of the directory ID for today
-if [ -f "/home/pi/$DATE" ]; then
-  DIRECTORY_ID=$(</home/pi/$DATE)
-  echo "found directory ID $DATE"
-
-# No directory ID. Create new directory 
-else
-  echo "no daily directory found"
-  DIRECTORY_ID=$(/home/pi/gdrive mkdir -p $PARENT_ID $DATE | awk {'print $2'})
-  if [ -z $DIRECTORY_ID ]; then
-    echo "gdrive directory creation failed"
-    exit 1
-  fi
-  
-  # Cache new directory ID as a file named by date
-  echo $DIRECTORY_ID > /home/pi/$DATE
-  echo "Created directory with ID $DIRECTORY_ID"
-fi
 # Upload current photo if a photo was passed as an argument
 if [ $# -eq 1 ]; then
   TEMPFILE="/tmp/$1"
