@@ -123,7 +123,7 @@ exit 0
 ```
 11. Use `raspistill -t 100000` to check the camera and focus. Use the little white cup that comes with the camera to turn the lens until it focuses at the distance you want.
 12. at pi terminal, write `crontab -e` and set the interval using format as described [here](https://support.acquia.com/hc/en-us/articles/360004224494-Cron-time-string-format).
-example: `*/5 7-20 * * * /home/pi/timelapse.sh ` (takes a picture every 5 min from 7 to 20, every day)
+example: `*/5 7-20 * * * /home/pi/timelapse.sh ` (takes a picture every 5 min from 7 to 20, every day). Save and exit your chosen editor. 
 13. At pi terminal, first write `cd /etc`. Then, `sudo nano cron.allow` and add user `pi` to the file.  
 
 Now you are good to go!
