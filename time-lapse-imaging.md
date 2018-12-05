@@ -13,7 +13,7 @@ Parts List:
 * [micro-usb charger](https://www.kjell.com/no/produkter/mobilt/mobiltelefonladere/samsung-lader/linocell-mobillader-med-micro-usb-kabel-1-a-p94905)
 
 The following steps will setup the system and upload the images to a folder on google drive.
-1. [Download and install raspbian](https://www.raspberrypi.org/downloads/raspbian/)
+1. [Download and install raspbian](https://www.raspberrypi.org/downloads/raspbian/) on the pi. 
 2. [Connect to your WiFi](https://www.raspberrypi.org/documentation/configuration/wireless/desktop.md)
 3. Enable VNC server on your pi at the pi configuration. This will allow you to remote access the pi later. Click on the VNC icon and open the connectivity dialogue. You can choose the cloud connection which let you access the pi from anywhere. This requires you to setup an VNC account. Go to [www.realvnc.com](www.realvnc.com) and complete the steps. Setup also a password for your user `pi`. You can then download the vnc viewer to your computer and access the pi directly from there. 
 
