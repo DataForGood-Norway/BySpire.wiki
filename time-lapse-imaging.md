@@ -15,7 +15,7 @@ Parts List:
 The following steps will setup the system and upload the images to a folder on google drive.
 1. [Download and install raspbian](https://www.raspberrypi.org/downloads/raspbian/) on the pi. 
 2. [Connect to your WiFi](https://www.raspberrypi.org/documentation/configuration/wireless/desktop.md)
-3. Enable VNC server on your pi at the pi configuration. This will allow you to remote access the pi later. Click on the VNC icon and open the connectivity dialogue. You can choose the cloud connection which let you access the pi from anywhere. This requires you to setup an VNC account. Go to [www.realvnc.com](www.realvnc.com) and complete the steps. Setup also a password for your user `pi`. You can then download the vnc viewer to your computer and access the pi directly from there. 
+3. Enable VNC server on your pi at the pi configuration. This will allow you to remote access the pi later. Click on the VNC icon and open the connectivity dialogue. You can choose the cloud connection which let you access the pi from anywhere. This requires you to setup an VNC account. Go to [www.realvnc.com](www.realvnc.com) and complete the steps. Setup also a password for your user `pi`. You can then download the vnc viewer to your computer and access the pi directly from there. Note that in order to preview camera images over vnc, you need to right-click the vnc icon and go into `option`. Under `trouble shooting`, you need to click on `Enable experimental capture mode`. 
 
 4. open a pi terminal window and write `sudo apt-get update` and `sudo apt-get dist-upgrade`
 5. Download gdrive binary for raspberry pi from here: https://github.com/prasmussen/gdrive to the pi home directory
