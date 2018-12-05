@@ -8,19 +8,21 @@ Parts List:
 
 
 * [Raspberry Pi zero with wireless](https://thepihut.com/products/raspberry-pi-zero-w?variant=30333272081)
-* [pi noir camera (i.e. without the ir filter so it is ir sensitive)](https://www.kjell.com/no/produkter/data-og-nettverk/raspberry-pi/raspberry-pi-pinoir-kameramodul-v2-p88054)
+* [pi noir camera (i.e. without the IR filter so it is IR sensitive)](https://www.kjell.com/no/produkter/data-og-nettverk/raspberry-pi/raspberry-pi-pinoir-kameramodul-v2-p88054)
 * [memory card](https://www.kjell.com/no/produkter/data-og-nettverk/datatilbehor/minnekort-lesere/minnekort/sandisk-ultra-micro-sd-kort-32-gb-p97601)
 * [micro-usb charger](https://www.kjell.com/no/produkter/mobilt/mobiltelefonladere/samsung-lader/linocell-mobillader-med-micro-usb-kabel-1-a-p94905)
 
 The following steps will setup the system and upload the images to a folder on google drive.
 1. [Download and install raspbian](https://www.raspberrypi.org/downloads/raspbian/)
 2. [Connect to your WiFi](https://www.raspberrypi.org/documentation/configuration/wireless/desktop.md)
-3. open a pi terminal and write `sudo apt-get update` and `sudo apt-get dist-upgrade`
-4. Download gdrive binary for raspberry pi from here: https://github.com/prasmussen/gdrive to the pi home directory
-5. At the pi terminal first `chmod +x gdrive` then ` ./gdrive about`
-6. Copy the link given to the browser, and enter your google drive credentials, generate the key and copy back to the pi command window.
-7. at the pi terminal, write `./gdrive mkdir timelapse`  (This creates the timelapse folder on your gdrive). The process generates a key to be used in the next step.
-8. write `echo generated-key-from-making-timelapse-directory > parent` (this creates the parent file for uploading on the pi) 
+3. Enable VNC server on your pi at the pi configuration. This will allow you to remote access the pi later. Click on the VNC icon and open the connectivity dialogue. You can choose the cloud connection which let you access the pi from anywhere. This requires you to setup an VNC account. Go to [www.realvnc.com](www.realvnc.com) and complete the steps. Setup also a password for your user `pi`. You can then download the vnc viewer to your computer and access the pi directly from there. 
+
+4. open a pi terminal window and write `sudo apt-get update` and `sudo apt-get dist-upgrade`
+5. Download gdrive binary for raspberry pi from here: https://github.com/prasmussen/gdrive to the pi home directory
+6. At the pi terminal first `chmod +x gdrive` then ` ./gdrive about`
+7. Copy the link given to the browser, and enter your google drive credentials, generate the key and copy back to the pi command window.
+8. at the pi terminal, write `./gdrive mkdir timelapse`  (This creates the timelapse folder on your gdrive). The process generates a key to be used in the next step.
+9. write `echo generated-key-from-making-timelapse-directory > parent` (this creates the parent file for uploading on the pi) 
 9. copy the following code to create the `timelapse.sh` file. Use settings described in [raspistill documentation ](https://www.raspberrypi.org/documentation/raspbian/applications/camera.md) to setup the correct parameters for the camera.
 
 ```#!/bin/bash
@@ -110,4 +112,4 @@ example: `*/5 7-20 * * * /home/pi/timelapse.sh ` (takes a picture every 5 min fr
 
 Now you are good to go!
 
-**Reference:** The above procedure is mostly this [blog post](https://kylehase.blogspot.com/2017/03/updated-raspberry-pi-timelapse-camera.html) with minor bug fixes and some additional links.  
+**Reference:** The above procedure is mostly this [blog post](https://kylehase.blogspot.com/2017/03/updated-raspberry-pi-timelapse-camera.html) with some bug fixes and some additional links.  
